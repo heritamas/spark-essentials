@@ -15,6 +15,8 @@ services:
     image: apache/spark:4.1.1-scala
     container_name: spark-master
     command: /opt/spark/sbin/start-master.sh
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       SPARK_MASTER_HOST: spark-master
       SPARK_NO_DAEMONIZE: "true"
@@ -34,6 +36,8 @@ services:
     command: /opt/spark/sbin/start-worker.sh spark://spark-master:7077
     depends_on:
       - spark-master
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       SPARK_WORKER_CORES: 1
       SPARK_WORKER_MEMORY: 1G
@@ -41,3 +45,4 @@ services:
     volumes:
       - ./spark-apps:/opt/spark-apps
       - ./spark-data:/opt/spark-data
+      - "${PWD}/spark-warehouse:${PWD}/spark-warehouse"
