@@ -6,6 +6,7 @@ object SparkSupport {
     SparkSession.builder()
       .appName("Spark Essentials")
       .master("local[*]")
+      .config("spark.sql.parquet.compression.codec", "uncompressed")
       .getOrCreate()
 
   def loadJson(path: String): DataFrame =
